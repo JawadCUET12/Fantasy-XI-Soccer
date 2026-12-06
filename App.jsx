@@ -111,7 +111,7 @@ export default function App() {
       </section>
 
       <aside className="side-column" id="players">
-        <section className="rating-card"><div className="rating-copy"><span className="eyebrow">SQUAD RATING</span><strong>{Math.round(averageRating)}<small>.4</small></strong><span className="rating-caption">Your XI is looking sharp <b>↗</b></span></div><div className="rating-ring"><span>XI</span></div></section>
+        <section className="rating-card"><div className="rating-copy"><span className="eyebrow">SQUAD RATING</span><strong>{averageRating.toFixed(1)}</strong><span className="rating-caption">Your XI is looking sharp <b>↗</b></span></div><div className="rating-ring"><span>XI</span></div></section>
         <section className="player-picker"><div className="picker-heading"><div><div className="eyebrow muted">THE PLAYER POOL</div><h3>Scout players <span>{filteredPlayers.length}</span></h3></div><span className="pool-flag">🇧🇩</span></div>
           <label className="search-box"><span>⌕</span><input placeholder="Search players or clubs" value={search} onChange={event => setSearch(event.target.value)} /></label>
           <div className="filter-tabs">{['ALL', 'GK', 'DEF', 'MID', 'FWD'].map(pos => <button className={filter === pos ? 'selected' : ''} onClick={() => setFilter(pos)} key={pos}>{pos}</button>)}</div>
