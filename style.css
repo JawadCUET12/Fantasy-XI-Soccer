@@ -42,3 +42,79 @@ button, input, select { font: inherit; }
 .challenge-card { display: flex; align-items: center; gap: 11px; padding: 13px; background: #f1f5e9; border-color: #e4ebd9; }.challenge-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 8px; background: #dcebbc; color: #375e2c; font-size: 19px; }.challenge-card > div { flex: 1; display: flex; flex-direction: column; gap: 3px; }.challenge-card .eyebrow { color: #789143; font-size: 7px; }.challenge-card strong { font-size: 10px; }.challenge-card small { color: #7d897e; font-size: 8px; }.challenge-card button { background: transparent; border: 0; font-size: 15px; color: #638139; }.footer { display: flex; justify-content: space-between; padding: 15px 0 22px; color: #89938b; font-size: 8px; font-weight: 800; letter-spacing: .1em; }.footer b { color: #98bf4f; margin: 0 4px; }.toast { position: fixed; z-index: 5; left: 50%; bottom: 22px; transform: translateX(-50%); background: #193e2a; color: #eff7e7; border: 1px solid #3d7046; box-shadow: 0 7px 26px #163a2940; border-radius: 8px; padding: 12px 18px; font-size: 12px; }
 @media (max-width: 850px) { .app-shell { padding: 0 18px; }.content-grid { grid-template-columns: 1fr; }.side-column { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }.rating-card, .challenge-card { grid-column: span 2; }.hero { padding: 28px; }.main-nav { gap: 17px; } }
 @media (max-width: 560px) { .app-shell { padding: 0 12px; }.topbar { height: 62px; }.brand { font-size: 16px; }.brand-mark { width: 32px; height: 32px; }.main-nav { gap: 12px; }.main-nav a { font-size: 10px; }.profile-button { width: 32px; height: 32px; }.hero { min-height: 230px; padding: 22px; }.hero-stamp { width: 86px; height: 86px; }.stamp-ball { font-size: 18px; }.stamp-name { font-size: 9px; }.stamp-sub { font-size: 5px; }.manager-count { display: none; }.match-banner { gap: 8px; padding: 0 9px; font-size: 9px; }.match-time { font-size: 8px; }.match-tag { font-size: 7px; }.section-heading h2 { font-size: 17px; }.squad-panel { padding: 14px; }.team-tools { gap: 9px; padding: 9px; }.team-name input { width: 105px; }.budget { min-width: 75px; }.pitch-wrap { height: 330px; padding: 8px 2px; }.pitch-player { width: 60px; }.kit { width: 29px; height: 32px; }.pitch-player-name { font-size: 7px; max-width: 62px; }.pitch-player-rating { font-size: 6px; }.bench-list { grid-template-columns: 1fr; }.side-column { display: flex; }.footer { font-size: 6px; }.challenge-card { width: 100%; } }
+
+/* Stadium-night visual direction: keep the pitch bright and put the squad
+   controls in a calmer, high-contrast dark interface around it. */
+:root { color-scheme: dark; --night: #101511; --surface: #19221c; --surface-raised: #202b23; --stroke: #303c32; --ink: #edf3e9; --muted-ink: #9aa99b; --acid: #d1fb63; }
+body { background: var(--night); color: var(--ink); font-family: "Avenir Next", Inter, ui-sans-serif, system-ui, sans-serif; }
+.app-shell { max-width: 1500px; }
+.topbar { border-color: var(--stroke); }
+.brand { color: var(--ink); }
+.brand-mark { box-shadow: 0 5px 20px #c3f1561c; }
+.main-nav a { color: #93a198; transition: color .18s ease; }
+.main-nav a:hover, .main-nav .active { color: var(--acid); }
+.profile-button { background: var(--surface-raised); border: 1px solid var(--stroke); color: var(--acid); }
+.hero { min-height: 275px; margin-top: 24px; border: 1px solid #376443; background: radial-gradient(ellipse at 80% 12%, #2d603b 0, transparent 42%), linear-gradient(115deg, #143b27 0%, #102e20 60%, #183f29 100%); box-shadow: inset 0 1px #ffffff0a, 0 18px 46px #0000001b; }
+.hero-copy { max-width: 560px; }
+.hero h1 { font-size: clamp(40px, 5.4vw, 66px); }
+.hero-stamp { border: 6px solid #ffffff12; box-shadow: 0 0 55px #c3f1561f; }
+.hero-watermark { color: #ffffff08; }
+.primary-button, .save-button { transition: transform .18s ease, filter .18s ease; }
+.primary-button:hover, .save-button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.match-banner { background: var(--surface); border-color: var(--stroke); color: var(--ink); box-shadow: 0 8px 24px #00000012; }
+.match-time { color: var(--muted-ink); }
+.match-pulse { box-shadow: 0 0 0 4px #b7ec4d20; }
+.squad-panel, .player-picker, .rating-card, .challenge-card { border-color: var(--stroke); box-shadow: 0 12px 35px #00000013; }
+.squad-panel, .player-picker { background: var(--surface); }
+.section-heading h2, .bench-header h3, .picker-heading h3 { color: var(--ink); }
+.muted, .bench-hint { color: var(--muted-ink); }
+.team-tools { background: #111914; border: 1px solid #2b372d; }
+.team-name input, .formation-select select { color: var(--ink); }
+.formation-select select option { background: var(--surface); color: var(--ink); }
+.budget-track { background: #334137; }
+.pitch-wrap { min-height: 390px; background: repeating-linear-gradient(0deg, #ffffff05 0 48px, #ffffff00 48px 96px), linear-gradient(90deg, #185335, #1d6940 50%, #185335); border: 1px solid #4c8353; box-shadow: inset 0 0 36px #082d1b66, 0 10px 30px #00000025; }
+.pitch-wrap:after { background: radial-gradient(ellipse at center, transparent 20%, #08291828 100%); }
+.kit { filter: drop-shadow(0 3px 5px #0824159c); }
+.pitch-player { transition: transform .16s ease; }
+.pitch-player:hover { transform: translateY(-4px); }
+.pitch-player.open .kit { background: #ffffff0d; }
+.pitch-player.open:hover .kit { background: #d1fb63; color: #17301d; }
+.bench-player { background: #161e19; border-color: #2d392f; color: var(--ink); transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+.bench-player:hover { border-color: #7d9e4a; background: #202a21; transform: translateY(-1px); }
+.bench-info small, .roster-info small { color: #9aa79b; }
+.bench-rating, .roster-stats strong { color: var(--acid); }
+.bench-hint, .bench-header h3 small, .roster-stats small { color: #91a094; }
+.remove-player { border: 2px solid var(--surface); }
+.empty-bench { background: #141b16; color: var(--muted-ink); }
+.rating-card { background: radial-gradient(circle at 95% 10%, #2b5537, transparent 42%), linear-gradient(140deg, #1b3b27, #142c1d); }
+.rating-ring { border-color: #c4ef6736; border-top-color: var(--acid); box-shadow: 0 0 22px #c4ef6712; }
+.search-box { background: #111813; border-color: #344137; color: #a8b4a9; }
+.search-box input { background: transparent; color: var(--ink); }
+.search-box input::placeholder { color: #79867b; }
+.filter-tabs button { background: #222d24; color: #a7b2a8; transition: background .18s ease, color .18s ease; }
+.filter-tabs button.selected { background: var(--acid); color: #1a2a1c; }
+.roster-player { border-color: #2d392f; }
+.roster-player:hover { background: #202a22; }
+.add-player { background: #202b20; border-color: #3c5035; color: var(--acid); transition: background .18s ease, transform .18s ease; }
+.add-player:hover:not(:disabled) { background: #34492d; transform: scale(1.06); }
+.add-player:disabled { background: #202621; border-color: #303833; }
+.heritage-tag { background: #e7f3d1; color: #255f40; }
+.pool-note { background: #141b16; color: #a4afa5; }
+.challenge-card { background: linear-gradient(105deg, #1c2920, #1a251d); }
+.challenge-icon { background: #30432a; color: var(--acid); }
+.challenge-card .eyebrow { color: #b1d47b; }
+.challenge-card small, .footer { color: #9aa69b; }
+.challenge-card button { color: var(--acid); cursor: pointer; }
+.footer { border-top: 1px solid var(--stroke); }
+.toast { background: #243b27; border-color: #668343; color: #f1f8e8; }
+:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+@media (max-width: 560px) {
+  .app-shell { padding: 0 10px; }
+  .hero { min-height: 218px; border-radius: 13px; padding: 19px; }
+  .match-banner { background: #19221c; }
+  .squad-panel, .player-picker { border-radius: 10px; }
+  .pitch-wrap { border-radius: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

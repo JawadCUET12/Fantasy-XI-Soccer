@@ -87,14 +87,14 @@ export default function App() {
     </header>
 
     <section className="hero" id="home">
-      <div className="hero-copy"><div className="eyebrow"><span className="live-dot" /> BPL FANTASY · SEASON 2025/26</div><h1>Build your <em>legacy.</em></h1><p>Pick your XI. Back the Tigers. Rule the pitch.</p>
-        <div className="hero-actions"><a className="primary-button" href="#players">Pick your players <span>↗</span></a><span className="manager-count"><strong>12,480</strong> managers playing</span></div>
+      <div className="hero-copy"><div className="eyebrow"><span className="live-dot" /> BANGLADESH FANTASY · GAME PREVIEW</div><h1>Build your <em>legacy.</em></h1><p>Pick your XI. Back the Tigers. Rule the pitch.</p>
+        <div className="hero-actions"><a className="primary-button" href="#players">Pick your players <span>↗</span></a><span className="manager-count"><strong>{players.length}</strong> Bangladesh player cards</span></div>
       </div>
       <div className="hero-stamp" aria-label="Bangladesh Tigers"><span className="stamp-ball">⚽</span><span className="stamp-name">THE TIGERS</span><span className="stamp-sub">ONE TEAM · ONE DREAM</span></div>
       <span className="hero-watermark">XI</span>
     </section>
 
-    <section className="match-banner" id="matchday"><span className="match-tag">NEXT MATCH</span><strong>Bashundhara Kings <span className="vs">VS</span> Abahani Limited</strong><span className="match-time">FRI, 12 DEC <b>·</b> 4:00 PM</span><span className="match-pulse" /></section>
+    <section className="match-banner" id="matchday"><span className="match-tag">GAME PREVIEW</span><strong>The Tigers XI <span className="vs">VS</span> Dhaka Rivals</strong><span className="match-time">PRACTICE ROUND <b>·</b> BUILD YOUR XI</span><span className="match-pulse" /></section>
 
     <div className="content-grid" id="squad">
       <section className="squad-panel">
