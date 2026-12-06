@@ -1,0 +1,43 @@
+// Bangladesh players drawn from national team squads announced by the BFF in 2025.
+// Ratings are fictional game attributes, not real-world performance data.
+export const players = [
+  { id: 'mitul', name: 'Mitul Marma', short: 'M. Marma', pos: 'GK', club: 'Bangladesh Police FC', rating: 76, price: 5, nationality: 'Bangladesh' },
+  { id: 'mehedi', name: 'Mehedi Hasan Srabon', short: 'M. Srabon', pos: 'GK', club: 'BFF national squad', rating: 74, price: 4.5, nationality: 'Bangladesh' },
+  { id: 'sujon', name: 'Sujon Hossain', short: 'S. Hossain', pos: 'GK', club: 'Fortis FC', rating: 73, price: 4, nationality: 'Bangladesh' },
+  { id: 'pappu', name: 'Pappu Hossain', short: 'P. Hossain', pos: 'GK', club: 'BFF national squad', rating: 72, price: 3.5, nationality: 'Bangladesh' },
+  { id: 'shakil', name: 'Shakil Ahad Topu', short: 'S. A. Topu', pos: 'DEF', club: 'BFF national squad', rating: 73, price: 4, nationality: 'Bangladesh' },
+  { id: 'taj', name: 'Taj Uddin', short: 'T. Uddin', pos: 'DEF', club: 'Bashundhara Kings', rating: 74, price: 4.5, nationality: 'Bangladesh' },
+  { id: 'shanto', name: 'Jahid Hasan Shanto', short: 'J. Shanto', pos: 'DEF', club: 'BFF national squad', rating: 71, price: 3.5, nationality: 'Bangladesh' },
+  { id: 'tripura', name: 'Sushanto Tripura', short: 'S. Tripura', pos: 'DEF', club: 'BFF national squad', rating: 73, price: 4, nationality: 'Bangladesh' },
+  { id: 'tariq', name: 'Tariq Kazi', short: 'T. Kazi', pos: 'DEF', club: 'Bashundhara Kings', rating: 79, price: 6, nationality: 'Bangladesh' },
+  { id: 'topu', name: 'Topu Barman', short: 'T. Barman', pos: 'DEF', club: 'Bashundhara Kings', rating: 78, price: 5.5, nationality: 'Bangladesh' },
+  { id: 'rahmat', name: 'Rahmat Mia', short: 'R. Mia', pos: 'DEF', club: 'Fortis FC', rating: 75, price: 4.5, nationality: 'Bangladesh' },
+  { id: 'saad', name: 'Saad Uddin', short: 'S. Uddin', pos: 'DEF', club: 'Abahani Limited Dhaka', rating: 76, price: 5, nationality: 'Bangladesh' },
+  { id: 'isa', name: 'Isa Faysal', short: 'I. Faysal', pos: 'DEF', club: 'Mohammedan SC', rating: 74, price: 4, nationality: 'Bangladesh' },
+  { id: 'abdullah', name: 'Abdullah Omar', short: 'A. Omar', pos: 'DEF', club: 'Fortis FC', rating: 72, price: 3.5, nationality: 'Bangladesh' },
+  { id: 'jamal', name: 'Jamal Bhuyan', short: 'J. Bhuyan', pos: 'MID', club: 'Brothers Union', rating: 82, price: 6.5, nationality: 'Bangladesh' },
+  { id: 'morsalin', name: 'Sheikh Morsalin', short: 'S. Morsalin', pos: 'MID', club: 'Bashundhara Kings', rating: 80, price: 6, nationality: 'Bangladesh' },
+  { id: 'shamit', name: 'Shamit Shome', short: 'S. Shome', pos: 'MID', club: 'Bashundhara Kings', rating: 78, price: 5.5, nationality: 'Bangladesh' },
+  { id: 'sohel', name: 'Sohel Rana', short: 'S. Rana', pos: 'MID', club: 'Bashundhara Kings', rating: 77, price: 5, nationality: 'Bangladesh' },
+  { id: 'ridoy', name: 'Mohammad Ridoy', short: 'M. Ridoy', pos: 'MID', club: 'Fortis FC', rating: 75, price: 4.5, nationality: 'Bangladesh' },
+  { id: 'papon', name: 'Papon Singh', short: 'P. Singh', pos: 'MID', club: 'BFF national squad', rating: 75, price: 4.5, nationality: 'Bangladesh' },
+  { id: 'jony', name: 'Mojibor Rahman Jony', short: 'M. Jony', pos: 'MID', club: 'BFF national squad', rating: 72, price: 3.5, nationality: 'Bangladesh' },
+  { id: 'chandon', name: 'Chandon Roy', short: 'C. Roy', pos: 'MID', club: 'BFF national squad', rating: 71, price: 3.5, nationality: 'Bangladesh' },
+  { id: 'kirmane', name: 'Shah Quazem Kirmane', short: 'S. Kirmane', pos: 'MID', club: 'Abahani Limited Dhaka', rating: 74, price: 4, nationality: 'Bangladesh' },
+  { id: 'rakib', name: 'Rakib Hossain', short: 'R. Hossain', pos: 'FWD', club: 'Bashundhara Kings', rating: 83, price: 7, nationality: 'Bangladesh' },
+  { id: 'fahim', name: 'Foysal Ahmed Fahim', short: 'F. Fahim', pos: 'FWD', club: 'Bashundhara Kings', rating: 80, price: 6.5, nationality: 'Bangladesh' },
+  { id: 'emon', name: 'Shahriar Emon', short: 'S. Emon', pos: 'FWD', club: 'Abahani Limited Dhaka', rating: 76, price: 5, nationality: 'Bangladesh' },
+  { id: 'ibrahim', name: 'Mohammad Ibrahim', short: 'M. Ibrahim', pos: 'FWD', club: 'Abahani Limited Dhaka', rating: 77, price: 5.5, nationality: 'Bangladesh' },
+  { id: 'fahamedul', name: 'Fahamedul Islam', short: 'F. Islam', pos: 'FWD', club: 'BFF national squad', rating: 74, price: 4, nationality: 'Bangladesh' },
+  { id: 'arif', name: 'Arif Hossain', short: 'A. Hossain', pos: 'FWD', club: 'BFF national squad', rating: 72, price: 3.5, nationality: 'Bangladesh' },
+  { id: 'alamin', name: 'Al Amin', short: 'A. Amin', pos: 'FWD', club: 'BFF national squad', rating: 71, price: 3.5, nationality: 'Bangladesh' },
+  { id: 'sumon', name: 'Sumon Reza', short: 'S. Reza', pos: 'FWD', club: 'Fortis FC', rating: 75, price: 4.5, nationality: 'Bangladesh' },
+  { id: 'hamza', name: 'Hamza Choudhury', short: 'H. Choudhury', pos: 'MID', club: 'Bangladesh national team', rating: 86, price: 8, nationality: 'Bangladeshi heritage', heritage: true },
+];
+
+export const formations = {
+  '4-3-3': { DEF: 4, MID: 3, FWD: 3 },
+  '4-4-2': { DEF: 4, MID: 4, FWD: 2 },
+  '3-4-3': { DEF: 3, MID: 4, FWD: 3 },
+  '3-5-2': { DEF: 3, MID: 5, FWD: 2 },
+};
