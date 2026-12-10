@@ -4,8 +4,31 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { players } from '../players';
+import { signOutUser } from '../src/firebaseAuth';
+
+const authHarness = vi.hoisted(() => ({
+  user: null,
+  listener: null,
+}));
+
+vi.mock('../src/firebaseAuth', () => ({
+  firebaseConfigured: true,
+  subscribeToAuth: callback => {
+    authHarness.listener = callback;
+    callback(authHarness.user);
+    return () => {};
+  },
+  createAccount: vi.fn(),
+  signInWithEmail: vi.fn(),
+  signInWithGoogle: vi.fn(),
+  signOutUser: vi.fn(async () => {
+    authHarness.user = null;
+    authHarness.listener?.(null);
+  }),
+}));
 
 const initialStarters = ['mitul', 'tariq', 'topu', 'rahmat', 'saad', 'jamal', 'morsalin', 'shamit', 'rakib', 'fahim', 'emon'];
+const teamStorageKey = 'tigers-xi:test-user';
 
 function savedTeam(overrides = {}) {
   return {
@@ -18,16 +41,20 @@ function savedTeam(overrides = {}) {
 }
 
 function renderWithSavedTeam(team) {
-  localStorage.setItem('tigers-xi', JSON.stringify(team));
+  localStorage.setItem(teamStorageKey, JSON.stringify(team));
   return render(<App />);
 }
 
 beforeEach(() => {
   localStorage.clear();
+  authHarness.user = { uid: 'test-user', displayName: 'Test Manager', email: 'manager@example.com' };
+  authHarness.listener = null;
+  vi.clearAllMocks();
 });
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -41,16 +68,26 @@ describe('Fantasy XI app', () => {
     expect(document.querySelectorAll('.pitch-player.filled')).toHaveLength(11);
   });
 
+  it('renders a clearly labeled sample community post', () => {
+    render(<App />);
+
+    expect(screen.getByRole('article', { name: 'Sample community post' })).toBeTruthy();
+    expect(screen.getByText('Mina Rahman')).toBeTruthy();
+    expect(screen.getByText(/Derby day XI is locked in!/)).toBeTruthy();
+  });
+
   it('updates the team name and persists the lineup', async () => {
     const user = userEvent.setup();
     render(<App />);
+    const setItemSpy = vi.spyOn(localStorage, 'setItem');
 
     const teamName = screen.getByRole('textbox', { name: 'Team name' });
     await user.clear(teamName);
     await user.type(teamName, 'River Rovers');
 
     expect(screen.getByDisplayValue('River Rovers')).toBeTruthy();
-    expect(JSON.parse(localStorage.getItem('tigers-xi')).teamName).toBe('River Rovers');
+    expect(JSON.parse(localStorage.getItem(teamStorageKey)).teamName).toBe('River Rovers');
+    expect(setItemSpy).toHaveBeenCalledWith(teamStorageKey, expect.stringContaining('"teamName":"River Rovers"'));
   });
 
   it('filters the player pool by position and search text', async () => {
@@ -104,7 +141,7 @@ describe('Fantasy XI app', () => {
   });
 
   it('restores a saved team from localStorage', () => {
-    localStorage.setItem('tigers-xi', JSON.stringify({
+    localStorage.setItem(teamStorageKey, JSON.stringify({
       teamName: 'Saved XI',
       formation: '3-5-2',
       starters: ['mitul', null, null, null, null, null, null, null, null, null, null],
@@ -118,7 +155,7 @@ describe('Fantasy XI app', () => {
   });
 
   it('falls back to the default team when saved data is malformed', () => {
-    localStorage.setItem('tigers-xi', '{invalid json');
+    localStorage.setItem(teamStorageKey, '{invalid json');
 
     render(<App />);
 
@@ -156,7 +193,7 @@ describe('Fantasy XI app', () => {
     await user.click(screen.getByRole('button', { name: 'Add Mitul Marma' }));
 
     expect(document.querySelector('.pitch-player.gk').textContent).toContain('M. Marma');
-    expect(JSON.parse(localStorage.getItem('tigers-xi')).starters[0]).toBe('mitul');
+    expect(JSON.parse(localStorage.getItem(teamStorageKey)).starters[0]).toBe('mitul');
   });
 
   it('adds a defender into an open defensive slot', async () => {
@@ -168,7 +205,7 @@ describe('Fantasy XI app', () => {
     await user.click(screen.getByRole('button', { name: 'Add Shakil Ahad Topu' }));
 
     expect(document.querySelector('.pitch-player.def').textContent).toContain('S. A. Topu');
-    expect(JSON.parse(localStorage.getItem('tigers-xi')).starters[1]).toBe('shakil');
+    expect(JSON.parse(localStorage.getItem(teamStorageKey)).starters[1]).toBe('shakil');
   });
 
   it('adds a midfielder into an open midfield slot', async () => {
@@ -180,7 +217,7 @@ describe('Fantasy XI app', () => {
     await user.click(screen.getByRole('button', { name: 'Add Papon Singh' }));
 
     expect(document.querySelector('.pitch-player.mid').textContent).toContain('P. Singh');
-    expect(JSON.parse(localStorage.getItem('tigers-xi')).starters[5]).toBe('papon');
+    expect(JSON.parse(localStorage.getItem(teamStorageKey)).starters[5]).toBe('papon');
   });
 
   it('adds a forward into an open attacking slot', async () => {
@@ -192,7 +229,7 @@ describe('Fantasy XI app', () => {
     await user.click(screen.getByRole('button', { name: 'Add Mohammad Ibrahim' }));
 
     expect(document.querySelector('.pitch-player.fwd').textContent).toContain('M. Ibrahim');
-    expect(JSON.parse(localStorage.getItem('tigers-xi')).starters[8]).toBe('ibrahim');
+    expect(JSON.parse(localStorage.getItem(teamStorageKey)).starters[8]).toBe('ibrahim');
   });
 
   it('adds a player to the bench when no matching slot is open', async () => {
@@ -265,7 +302,7 @@ describe('Fantasy XI app', () => {
     await user.click(screen.getByRole('button', { name: 'Remove Pappu Hossain' }));
 
     expect(document.querySelector('.bench-player')).toBeNull();
-    expect(JSON.parse(localStorage.getItem('tigers-xi')).squad).not.toContain('pappu');
+    expect(JSON.parse(localStorage.getItem(teamStorageKey)).squad).not.toContain('pappu');
     expect(document.querySelectorAll('.pitch-player.filled')).toHaveLength(11);
   });
 
@@ -279,7 +316,7 @@ describe('Fantasy XI app', () => {
     await act(async () => addHamza[reactPropsKey].onClick());
 
     expect(screen.getByRole('status').textContent).toContain('Your squad is full');
-    expect(JSON.parse(localStorage.getItem('tigers-xi')).squad).toHaveLength(18);
+    expect(JSON.parse(localStorage.getItem(teamStorageKey)).squad).toHaveLength(18);
   });
 
   it('rejects locking a lineup whose squad is over budget', async () => {
@@ -290,5 +327,90 @@ describe('Fantasy XI app', () => {
     await user.click(screen.getByRole('button', { name: /Lock my XI/ }));
 
     expect(screen.getByRole('status').textContent).toContain('over the 100 credit limit');
+  });
+
+  it('shows the sign-in page when there is no authenticated user', () => {
+    authHarness.user = null;
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: 'Welcome back.' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Create an account' })).toBeTruthy();
+  });
+
+  it('signs the current user out and returns to the sign-in page', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByText('Test Manager')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Sign out Test Manager' }));
+
+    expect(screen.getByRole('heading', { name: 'Welcome back.' })).toBeTruthy();
+  });
+
+  it('shows a message when sign-out fails', async () => {
+    const user = userEvent.setup();
+    signOutUser.mockRejectedValueOnce(new Error('Network unavailable'));
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Sign out Test Manager' }));
+
+    expect(await screen.findByRole('status')).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toContain('Could not sign out: Network unavailable');
+  });
+
+  it('uses a fallback message for non-Error sign-out failures', async () => {
+    const user = userEvent.setup();
+    signOutUser.mockRejectedValueOnce('offline');
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Sign out Test Manager' }));
+
+    expect(screen.getByRole('status').textContent).toContain('Could not sign out. Please try again.');
+  });
+
+  it('clears transient sign-out errors after the toast timeout', async () => {
+    vi.useFakeTimers();
+    signOutUser.mockRejectedValueOnce(new Error('Network unavailable'));
+    render(<App />);
+
+    const signOutButton = screen.getByRole('button', { name: 'Sign out Test Manager' });
+    const reactPropsKey = Object.keys(signOutButton).find(key => key.startsWith('__reactProps$'));
+    await act(async () => signOutButton[reactPropsKey].onClick());
+    expect(screen.getByRole('status').textContent).toContain('Network unavailable');
+
+    await act(async () => vi.advanceTimersByTime(2200));
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('uses a safe display label when the authenticated user has no profile fields', () => {
+    authHarness.user = { uid: 'anonymous-profile' };
+    render(<App />);
+
+    expect(screen.getByRole('button', { name: 'Sign out Player' })).toBeTruthy();
+  });
+
+  it('keeps lineup data separate for different user accounts', async () => {
+    const user = userEvent.setup();
+    const firstUser = authHarness.user;
+    render(<App />);
+
+    const teamName = screen.getByRole('textbox', { name: 'Team name' });
+    await user.clear(teamName);
+    await user.type(teamName, 'First Tigers');
+    expect(JSON.parse(localStorage.getItem('tigers-xi:test-user')).teamName).toBe('First Tigers');
+
+    authHarness.user = { uid: 'second-user', email: 'second@example.com' };
+    await act(async () => authHarness.listener(authHarness.user));
+    expect(screen.getByDisplayValue('Dhaka Tigers')).toBeTruthy();
+
+    const secondTeamName = screen.getByRole('textbox', { name: 'Team name' });
+    await user.clear(secondTeamName);
+    await user.type(secondTeamName, 'Second Tigers');
+    expect(JSON.parse(localStorage.getItem('tigers-xi:second-user')).teamName).toBe('Second Tigers');
+
+    authHarness.user = firstUser;
+    await act(async () => authHarness.listener(firstUser));
+    expect(screen.getByDisplayValue('First Tigers')).toBeTruthy();
   });
 });

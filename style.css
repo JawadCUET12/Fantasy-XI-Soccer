@@ -43,6 +43,29 @@ button, input, select { font: inherit; }
 @media (max-width: 850px) { .app-shell { padding: 0 18px; }.content-grid { grid-template-columns: 1fr; }.side-column { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }.rating-card, .challenge-card { grid-column: span 2; }.hero { padding: 28px; }.main-nav { gap: 17px; } }
 @media (max-width: 560px) { .app-shell { padding: 0 12px; }.topbar { height: 62px; }.brand { font-size: 16px; }.brand-mark { width: 32px; height: 32px; }.main-nav { gap: 12px; }.main-nav a { font-size: 10px; }.profile-button { width: 32px; height: 32px; }.hero { min-height: 230px; padding: 22px; }.hero-stamp { width: 86px; height: 86px; }.stamp-ball { font-size: 18px; }.stamp-name { font-size: 9px; }.stamp-sub { font-size: 5px; }.manager-count { display: none; }.match-banner { gap: 8px; padding: 0 9px; font-size: 9px; }.match-time { font-size: 8px; }.match-tag { font-size: 7px; }.section-heading h2 { font-size: 17px; }.squad-panel { padding: 14px; }.team-tools { gap: 9px; padding: 9px; }.team-name input { width: 105px; }.budget { min-width: 75px; }.pitch-wrap { height: 330px; padding: 8px 2px; }.pitch-player { width: 60px; }.kit { width: 29px; height: 32px; }.pitch-player-name { font-size: 7px; max-width: 62px; }.pitch-player-rating { font-size: 6px; }.bench-list { grid-template-columns: 1fr; }.side-column { display: flex; }.footer { font-size: 6px; }.challenge-card { width: 100%; } }
 
+.account-controls { display: flex; align-items: center; gap: 10px; }
+.account-name { max-width: 180px; overflow: hidden; color: #b6c1b6; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.profile-button { cursor: pointer; }
+.profile-button:hover { border-color: #b6e851; }
+@media (max-width: 560px) { .account-name { display: none; } }
+
+.community-post { padding: 15px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 35px #00000013; }
+.community-post-heading, .community-post-author, .community-post-stats, .community-post-activity { display: flex; align-items: center; }
+.community-post-heading { justify-content: space-between; gap: 8px; }
+.community-post-heading .eyebrow { color: #bde85a; }
+.sample-post-tag { padding: 4px 6px; border-radius: 4px; background: #d1fb6318; color: #d1fb63; font-size: 7px; font-weight: 850; letter-spacing: .08em; }
+.community-post-author { gap: 9px; margin-top: 15px; }
+.community-avatar { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border: 1px solid #536a42; border-radius: 50%; background: #2b3a2b; color: #d1fb63; font-size: 9px; font-weight: 900; }
+.community-author-info { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.community-author-info strong { color: var(--ink); font-size: 10px; }
+.community-author-info small { color: var(--muted-ink); font-size: 8px; }
+.community-post-menu { color: var(--muted-ink); font-size: 12px; letter-spacing: 2px; }
+.community-post > p { margin: 13px 0; color: #d8e1d7; font-size: 11px; line-height: 1.6; }
+.community-post-stats { gap: 18px; padding: 10px; border: 1px solid #303c32; border-radius: 6px; background: #111813; }
+.community-post-stats span { display: flex; flex-direction: column; gap: 4px; color: var(--muted-ink); font-size: 7px; font-weight: 800; letter-spacing: .07em; }
+.community-post-stats strong { color: var(--acid); font-size: 10px; letter-spacing: 0; }
+.community-post-activity { justify-content: space-between; gap: 8px; margin-top: 12px; color: #98a69a; font-size: 8px; }
+
 /* Stadium-night visual direction: keep the pitch bright and put the squad
    controls in a calmer, high-contrast dark interface around it. */
 :root { color-scheme: dark; --night: #101511; --surface: #19221c; --surface-raised: #202b23; --stroke: #303c32; --ink: #edf3e9; --muted-ink: #9aa99b; --acid: #d1fb63; }

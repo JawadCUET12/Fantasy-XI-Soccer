@@ -1,0 +1,139 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`account access page > matches the unconfigured sign-in page snapshot 1`] = `
+<DocumentFragment>
+  <main
+    class="auth-page"
+  >
+    <section
+      aria-labelledby="auth-heading"
+      class="auth-card"
+    >
+      <a
+        aria-label="Goal XI home"
+        class="auth-brand"
+        href="#home"
+      >
+        <span
+          class="auth-brand-mark"
+        >
+          XI
+        </span>
+        <span>
+          GOAL
+          <span>
+            XI
+          </span>
+          <small>
+            FANTASY FOOTBALL
+          </small>
+        </span>
+      </a>
+      <div
+        class="auth-intro"
+      >
+        <span
+          class="auth-eyebrow"
+        >
+          YOUR CLUB STARTS HERE
+        </span>
+        <h1
+          id="auth-heading"
+        >
+          Welcome back.
+        </h1>
+        <p>
+          Sign in to get back to your starting XI.
+        </p>
+      </div>
+      <div
+        class="auth-config-warning"
+        role="alert"
+      >
+        Account sign-in is not configured yet. Add the Firebase values from 
+        <code>
+          .env.example
+        </code>
+         to 
+        <code>
+          .env.local
+        </code>
+        .
+      </div>
+      <button
+        class="google-sign-in"
+        disabled=""
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="google-mark"
+        >
+          G
+        </span>
+        Continue with Google
+      </button>
+      <div
+        class="auth-divider"
+      >
+        <span>
+          OR WITH EMAIL
+        </span>
+      </div>
+      <form
+        class="auth-form"
+      >
+        <label>
+          <span>
+            Email address
+          </span>
+          <input
+            autocomplete="email"
+            name="email"
+            placeholder="you@example.com"
+            required=""
+            type="email"
+            value=""
+          />
+        </label>
+        <label>
+          <span>
+            Password
+          </span>
+          <input
+            autocomplete="current-password"
+            minlength="8"
+            name="password"
+            placeholder="At least 8 characters"
+            required=""
+            type="password"
+            value=""
+          />
+        </label>
+        <button
+          class="auth-submit"
+          disabled=""
+          type="submit"
+        >
+          Sign in
+        </button>
+      </form>
+      <p
+        class="auth-switch"
+      >
+        New to Goal XI? 
+        <button
+          type="button"
+        >
+          Create an account
+        </button>
+      </p>
+      <p
+        class="auth-privacy"
+      >
+        Your team and lineup are saved separately for each account on this device.
+      </p>
+    </section>
+  </main>
+</DocumentFragment>
+`;

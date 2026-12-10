@@ -1,14 +1,32 @@
 import { useEffect, useMemo, useState } from 'react';
 import { formations, players } from './players';
+import AuthPage from './src/AuthPage';
+import { firebaseConfigured, signOutUser, subscribeToAuth } from './src/firebaseAuth';
 import './style.css';
 
 const initialStarters = ['mitul', 'tariq', 'topu', 'rahmat', 'saad', 'jamal', 'morsalin', 'shamit', 'rakib', 'fahim', 'emon'];
-const loadTeam = () => {
-  try { return JSON.parse(localStorage.getItem('tigers-xi') || 'null'); } catch { return null; }
+const loadTeam = storageKey => {
+  try { return JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { return null; }
 };
 
 export default function App() {
-  const saved = useMemo(loadTeam, []);
+  const [user, setUser] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
+
+  useEffect(() => subscribeToAuth(nextUser => {
+    setUser(nextUser);
+    setAuthReady(true);
+  }), []);
+
+  if (!authReady) return <main className="auth-page" role="status">Loading your account…</main>;
+  if (!user) return <AuthPage firebaseConfigured={firebaseConfigured} />;
+
+  return <FantasyApp key={user.uid} user={user} />;
+}
+
+function FantasyApp({ user }) {
+  const storageKey = `tigers-xi:${user.uid}`;
+  const saved = useMemo(() => loadTeam(storageKey), [storageKey]);
   const [teamName, setTeamName] = useState(saved?.teamName || 'Dhaka Tigers');
   const [formation, setFormation] = useState(saved?.formation || '4-3-3');
   const [starters, setStarters] = useState(saved?.starters || initialStarters);
@@ -33,8 +51,8 @@ export default function App() {
     && `${player.name} ${player.club}`.toLowerCase().includes(search.toLowerCase()));
 
   useEffect(() => {
-    localStorage.setItem('tigers-xi', JSON.stringify({ teamName, formation, starters, squad }));
-  }, [teamName, formation, starters, squad]);
+    localStorage.setItem(storageKey, JSON.stringify({ teamName, formation, starters, squad }));
+  }, [storageKey, teamName, formation, starters, squad]);
 
   function notify(message) {
     setToast(message);
@@ -79,11 +97,27 @@ export default function App() {
     notify('Lineup locked in. Let’s play!');
   }
 
+  async function handleSignOut() {
+    try {
+      await signOutUser();
+    } catch (error) {
+      notify(error instanceof Error ? `Could not sign out: ${error.message}` : 'Could not sign out. Please try again.');
+    }
+  }
+
+  const userName = user.displayName || user.email || 'Player';
+  const userInitials = user.displayName
+    ? user.displayName.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase()
+    : userName.slice(0, 2).toUpperCase();
+
   return <main className="app-shell">
     <header className="topbar">
       <a className="brand" href="#home" aria-label="Goal XI home"><span className="brand-mark">XI</span><span>GOAL<span className="brand-accent">XI</span><small>FANTASY FOOTBALL</small></span></a>
       <nav className="main-nav"><a className="active" href="#squad">My squad</a><a href="#players">Players</a><a href="#matchday">Matchday</a></nav>
-      <button className="profile-button" aria-label="Your profile">JD <span className="online-dot" /></button>
+      <div className="account-controls">
+        <span className="account-name">{userName}</span>
+        <button className="profile-button" aria-label={`Sign out ${userName}`} onClick={handleSignOut}>{userInitials}</button>
+      </div>
     </header>
 
     <section className="hero" id="home">
@@ -119,6 +153,17 @@ export default function App() {
           <div className="pool-note"><span>✦</span> Fictional game ratings · Player pool inspired by Bangladesh’s 2025 national squads</div>
         </section>
         <section className="challenge-card"><span className="challenge-icon">♛</span><div><span className="eyebrow">WEEKLY CHALLENGE</span><strong>Derby Day Showdown</strong><small>Build a squad for the big Dhaka derby.</small></div><button aria-label="Open weekly challenge">↗</button></section>
+        <article className="community-post" aria-label="Sample community post">
+          <div className="community-post-heading"><span className="eyebrow">FROM THE TOUCHLINE</span><span className="sample-post-tag">SAMPLE POST</span></div>
+          <div className="community-post-author">
+            <span className="community-avatar" aria-hidden="true">MR</span>
+            <span className="community-author-info"><strong>Mina Rahman</strong><small>Goal XI manager · 2h</small></span>
+            <span className="community-post-menu" aria-hidden="true">•••</span>
+          </div>
+          <p>Derby day XI is locked in! Going with a 4–3–3 and trusting the Tigers to bring the energy. Who would you put up front?</p>
+          <div className="community-post-stats"><span>FORMATION <strong>4–3–3</strong></span><span>SQUAD RATING <strong>78.7</strong></span></div>
+          <div className="community-post-activity" aria-label="Sample post activity"><span>♡ 12 likes</span><span>↻ 3 reposts</span><span>4 replies</span></div>
+        </article>
       </aside>
     </div>
     <footer className="footer"><span>GOALXI <b>·</b> MADE FOR THE LOVE OF THE GAME</span><span>THE TIGERS’ DEN <b>✦</b> DHAKA, BANGLADESH</span></footer>
