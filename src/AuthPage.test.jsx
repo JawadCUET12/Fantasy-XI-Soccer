@@ -12,6 +12,33 @@ const authMethods = vi.hoisted(() => ({
 
 vi.mock('./firebaseAuth', () => authMethods);
 
+const accountDetails = {
+  displayName: 'Amina Rahman',
+  email: 'amina@example.com',
+  password: 'securepass123',
+};
+
+async function fillCreateAccountForm(user, options = {}) {
+  const { confirmPassword = accountDetails.password, ...details } = options;
+  const values = { ...accountDetails, ...details, confirmPassword };
+  await user.click(screen.getByRole('button', { name: 'Create an account' }));
+  await user.type(screen.getByRole('textbox', { name: 'Full name' }), values.displayName);
+  await user.type(screen.getByRole('textbox', { name: 'Email address' }), values.email);
+  await user.type(screen.getByLabelText('Password'), values.password);
+  await user.type(screen.getByLabelText('Confirm password'), values.confirmPassword);
+}
+
+async function fillSignInForm(user, details = {}) {
+  const values = { email: accountDetails.email, password: accountDetails.password, ...details };
+  await user.type(screen.getByRole('textbox', { name: 'Email address' }), values.email);
+  await user.type(screen.getByLabelText('Password'), values.password);
+}
+
+async function expectAlertContaining(message) {
+  const alert = await screen.findByRole('alert');
+  expect(alert.textContent).toContain(message);
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
 });
@@ -31,17 +58,11 @@ describe('account access page', () => {
     const user = userEvent.setup();
     render(<AuthPage firebaseConfigured />);
 
-    await user.click(screen.getByRole('button', { name: 'Create an account' }));
-    await user.type(screen.getByRole('textbox', { name: 'Full name' }), 'Amina Rahman');
-    await user.type(screen.getByRole('textbox', { name: 'Email address' }), 'amina@example.com');
-    await user.type(screen.getByLabelText('Password'), 'securepass123');
-    await user.type(screen.getByLabelText('Confirm password'), 'securepass123');
+    await fillCreateAccountForm(user);
     await user.click(screen.getByRole('button', { name: 'Create account' }));
 
     await waitFor(() => expect(authMethods.createAccount).toHaveBeenCalledWith({
-      displayName: 'Amina Rahman',
-      email: 'amina@example.com',
-      password: 'securepass123',
+      ...accountDetails,
     }));
   });
 
@@ -49,11 +70,7 @@ describe('account access page', () => {
     const user = userEvent.setup();
     render(<AuthPage firebaseConfigured />);
 
-    await user.click(screen.getByRole('button', { name: 'Create an account' }));
-    await user.type(screen.getByRole('textbox', { name: 'Full name' }), 'Amina Rahman');
-    await user.type(screen.getByRole('textbox', { name: 'Email address' }), 'amina@example.com');
-    await user.type(screen.getByLabelText('Password'), 'securepass123');
-    await user.type(screen.getByLabelText('Confirm password'), 'differentpass');
+    await fillCreateAccountForm(user, { confirmPassword: 'differentpass' });
     await user.click(screen.getByRole('button', { name: 'Create account' }));
 
     expect(screen.getByRole('alert').textContent).toContain('passwords do not match');
@@ -65,28 +82,22 @@ describe('account access page', () => {
     authMethods.createAccount.mockRejectedValueOnce(new Error('Email already in use'));
     render(<AuthPage firebaseConfigured />);
 
-    await user.click(screen.getByRole('button', { name: 'Create an account' }));
-    await user.type(screen.getByRole('textbox', { name: 'Full name' }), 'Amina Rahman');
-    await user.type(screen.getByRole('textbox', { name: 'Email address' }), 'amina@example.com');
-    await user.type(screen.getByLabelText('Password'), 'securepass123');
-    await user.type(screen.getByLabelText('Confirm password'), 'securepass123');
+    await fillCreateAccountForm(user);
     await user.click(screen.getByRole('button', { name: 'Create account' }));
 
-    expect(await screen.findByRole('alert')).toBeTruthy();
-    expect(screen.getByRole('alert').textContent).toContain('Email already in use');
+    await expectAlertContaining('Email already in use');
   });
 
   it('signs in with the submitted email and password', async () => {
     const user = userEvent.setup();
     render(<AuthPage firebaseConfigured />);
 
-    await user.type(screen.getByRole('textbox', { name: 'Email address' }), 'amina@example.com');
-    await user.type(screen.getByLabelText('Password'), 'securepass123');
+    await fillSignInForm(user);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
     await waitFor(() => expect(authMethods.signInWithEmail).toHaveBeenCalledWith({
-      email: 'amina@example.com',
-      password: 'securepass123',
+      email: accountDetails.email,
+      password: accountDetails.password,
     }));
   });
 
@@ -110,8 +121,7 @@ describe('account access page', () => {
 
     await user.click(screen.getByRole('button', { name: 'Continue with Google' }));
 
-    expect(await screen.findByRole('alert')).toBeTruthy();
-    expect(screen.getByRole('alert').textContent).toContain('Google sign-in failed');
+    await expectAlertContaining('Google sign-in failed');
   });
 
   it('displays the message from a Google authentication error', async () => {
@@ -121,8 +131,7 @@ describe('account access page', () => {
 
     await user.click(screen.getByRole('button', { name: 'Continue with Google' }));
 
-    expect(await screen.findByRole('alert')).toBeTruthy();
-    expect(screen.getByRole('alert').textContent).toContain('Google provider disabled');
+    await expectAlertContaining('Google provider disabled');
   });
 
   it('shows authentication failures to the user', async () => {
@@ -130,12 +139,10 @@ describe('account access page', () => {
     authMethods.signInWithEmail.mockRejectedValueOnce(new Error('Invalid credentials'));
     render(<AuthPage firebaseConfigured />);
 
-    await user.type(screen.getByRole('textbox', { name: 'Email address' }), 'amina@example.com');
-    await user.type(screen.getByLabelText('Password'), 'securepass123');
+    await fillSignInForm(user);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
-    expect(await screen.findByRole('alert')).toBeTruthy();
-    expect(screen.getByRole('alert').textContent).toContain('Invalid credentials');
+    await expectAlertContaining('Invalid credentials');
   });
 
   it('shows a fallback for non-Error email authentication failures', async () => {
@@ -143,12 +150,10 @@ describe('account access page', () => {
     authMethods.signInWithEmail.mockRejectedValueOnce('denied');
     render(<AuthPage firebaseConfigured />);
 
-    await user.type(screen.getByRole('textbox', { name: 'Email address' }), 'amina@example.com');
-    await user.type(screen.getByLabelText('Password'), 'securepass123');
+    await fillSignInForm(user);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
-    expect(await screen.findByRole('alert')).toBeTruthy();
-    expect(screen.getByRole('alert').textContent).toContain('Authentication failed. Please try again.');
+    await expectAlertContaining('Authentication failed. Please try again.');
   });
 
   it('explains missing Firebase configuration and disables auth actions', () => {

@@ -40,6 +40,12 @@ function savedTeam(overrides = {}) {
   };
 }
 
+function teamWithOpenSlot(index, benchPlayers = []) {
+  const starters = [...initialStarters];
+  starters[index] = null;
+  return savedTeam({ starters, squad: [...starters.filter(Boolean), ...benchPlayers] });
+}
+
 function renderWithSavedTeam(team) {
   localStorage.setItem(teamStorageKey, JSON.stringify(team));
   return render(<App />);
@@ -175,9 +181,7 @@ describe('Fantasy XI app', () => {
 
   it('does nothing when an already empty pitch slot is clicked', async () => {
     const user = userEvent.setup();
-    const starters = [...initialStarters];
-    starters[0] = null;
-    renderWithSavedTeam(savedTeam({ starters, squad: starters.filter(Boolean) }));
+    renderWithSavedTeam(teamWithOpenSlot(0));
 
     await user.click(document.querySelector('.pitch-player.open'));
 
@@ -187,8 +191,7 @@ describe('Fantasy XI app', () => {
 
   it('adds a goalkeeper directly into an open goalkeeper slot', async () => {
     const user = userEvent.setup();
-    const starters = [null, ...initialStarters.slice(1)];
-    renderWithSavedTeam(savedTeam({ starters, squad: starters.filter(Boolean) }));
+    renderWithSavedTeam(teamWithOpenSlot(0));
 
     await user.click(screen.getByRole('button', { name: 'Add Mitul Marma' }));
 
@@ -198,9 +201,7 @@ describe('Fantasy XI app', () => {
 
   it('adds a defender into an open defensive slot', async () => {
     const user = userEvent.setup();
-    const starters = [...initialStarters];
-    starters[1] = null;
-    renderWithSavedTeam(savedTeam({ starters, squad: starters.filter(Boolean) }));
+    renderWithSavedTeam(teamWithOpenSlot(1));
 
     await user.click(screen.getByRole('button', { name: 'Add Shakil Ahad Topu' }));
 
@@ -210,9 +211,7 @@ describe('Fantasy XI app', () => {
 
   it('adds a midfielder into an open midfield slot', async () => {
     const user = userEvent.setup();
-    const starters = [...initialStarters];
-    starters[5] = null;
-    renderWithSavedTeam(savedTeam({ starters, squad: starters.filter(Boolean) }));
+    renderWithSavedTeam(teamWithOpenSlot(5));
 
     await user.click(screen.getByRole('button', { name: 'Add Papon Singh' }));
 
@@ -222,9 +221,7 @@ describe('Fantasy XI app', () => {
 
   it('adds a forward into an open attacking slot', async () => {
     const user = userEvent.setup();
-    const starters = [...initialStarters];
-    starters[8] = null;
-    renderWithSavedTeam(savedTeam({ starters, squad: starters.filter(Boolean) }));
+    renderWithSavedTeam(teamWithOpenSlot(8));
 
     await user.click(screen.getByRole('button', { name: 'Add Mohammad Ibrahim' }));
 
@@ -244,9 +241,7 @@ describe('Fantasy XI app', () => {
 
   it('promotes a bench player into a matching open slot', async () => {
     const user = userEvent.setup();
-    const starters = [...initialStarters];
-    starters[1] = null;
-    renderWithSavedTeam(savedTeam({ starters, squad: [...starters.filter(Boolean), 'shakil'] }));
+    renderWithSavedTeam(teamWithOpenSlot(1, ['shakil']));
 
     await user.click(screen.getByRole('button', { name: /S\. A\. Topu/ }));
 
@@ -256,8 +251,7 @@ describe('Fantasy XI app', () => {
 
   it('promotes a goalkeeper into an open goalkeeper slot', async () => {
     const user = userEvent.setup();
-    const starters = [null, ...initialStarters.slice(1)];
-    renderWithSavedTeam(savedTeam({ starters, squad: [...starters.filter(Boolean), 'pappu'] }));
+    renderWithSavedTeam(teamWithOpenSlot(0, ['pappu']));
 
     await user.click(screen.getByRole('button', { name: /P\. Hossain/ }));
 
@@ -266,9 +260,7 @@ describe('Fantasy XI app', () => {
 
   it('promotes a midfielder into an open midfield slot', async () => {
     const user = userEvent.setup();
-    const starters = [...initialStarters];
-    starters[5] = null;
-    renderWithSavedTeam(savedTeam({ starters, squad: [...starters.filter(Boolean), 'papon'] }));
+    renderWithSavedTeam(teamWithOpenSlot(5, ['papon']));
 
     await user.click(screen.getByRole('button', { name: /P\. Singh/ }));
 
@@ -277,9 +269,7 @@ describe('Fantasy XI app', () => {
 
   it('promotes a forward into an open attacking slot', async () => {
     const user = userEvent.setup();
-    const starters = [...initialStarters];
-    starters[8] = null;
-    renderWithSavedTeam(savedTeam({ starters, squad: [...starters.filter(Boolean), 'ibrahim'] }));
+    renderWithSavedTeam(teamWithOpenSlot(8, ['ibrahim']));
 
     await user.click(screen.getByRole('button', { name: /M\. Ibrahim/ }));
 
